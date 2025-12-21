@@ -27,14 +27,8 @@ def parseLine (line : String) : Option (Direction × Int) :=
     | some dir, some dist => some (dir, dist)
     | _, _ => none
 
-def readInput : IO (List (Direction × Int)) := do
-  let content <- IO.FS.readFile "Aoc/day01/input.txt"
-  let lines := content.splitOn "\n"
-  let parsed := lines.filterMap parseLine
-  return parsed
-
-def readTestInput : IO (List (Direction × Int)) := do
-  let content <- IO.FS.readFile "Aoc/day01/test.txt"
+def readInput (input : String) : IO (List (Direction × Int)) := do
+  let content <- IO.FS.readFile input
   let lines := content.splitOn "\n"
   let parsed := lines.filterMap parseLine
   return parsed
@@ -82,8 +76,8 @@ def response2 (input : List (Direction × Int)) : IO Unit := do
   IO.println s!"Response: {state.zero_count}"
 
 def main : IO Unit := do
-  let testInput <- readTestInput
-  let input <- readInput
+  let testInput <- readInput "Aoc/day01/test.txt"
+  let input <- readInput "Aoc/day01/input.txt"
   response1 testInput;
   response1 input;
   response2 testInput;
